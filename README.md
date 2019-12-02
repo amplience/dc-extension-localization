@@ -15,69 +15,73 @@ $ npm run start
 $ npm run build
 ```
 
+![Translate](translate.gif)
 
-## Register the extension 
+## Register the extension
 
-- Name your extension
-- Add your extension url
-- Generate API Key API key from [here](https://translate.yandex.com/developers/keys).
-- Add undert installation parmas called TRANSLATION_API_KEY
+-   Name your extension
+-   Add your extension url
+-   Generate API Key API key from [here](https://translate.yandex.com/developers/keys).
+-   Add under installation parmas called TRANSLATION_API_KEY
 
 ### Here is a snippet so you can add your extension easily
 
 ```json
 {
-  "title": "title",
-  "description": "description",
-  "allOf": [
-    {
-      "$ref": "http://bigcontent.io/cms/schema/v1/localization#/definitions/localized-string"
+    "title": "title",
+    "description": "description",
+    "allOf": [
+        {
+            "$ref": "http://bigcontent.io/cms/schema/v1/localization#/definitions/localized-string"
+        }
+    ],
+    "ui:extension": {
+        "name": "<your name of extension here>"
     }
-  ],
-  "ui:extension": {
-    "name": "<your name of extension here>"
-  }
 }
 ```
 
 ### Example Installation Params
 
-```json 
+```json
 {
-  "TRANSLATION_API_KEY": "0123456789012345678901234567890123456789012345678901234567890123456789012345678901"
+    "TRANSLATION_API_KEY": "0123456789012345678901234567890123456789012345678901234567890123456789012345678901"
 }
 ```
 
 ## Content Type Schema
 
 Here is a basic schema just including the translate custom extension.
+
 ```json
 {
-	"$schema": "http://json-schema.org/draft-07/schema#",
-	"$id": "http://localise.com",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "http://localise.com",
 
-	"title": "Title",
-	"description": "Description",
+    "title": "Title",
+    "description": "Description",
 
-	"allOf": [
-		{
-			"$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/content"
-		}
-	],
-	
-	"type": "object",
-	"properties": {
-		"localise": {
-			"title": "title",
-			"description": "description",
-			"allOf": [
-				{ "$ref": "http://bigcontent.io/cms/schema/v1/localization#/definitions/localized-string" }
-			],
-			"ui:extension": {
-				"name": "<your name of extension here>"
-			}
-		}
-	},
-	"propertyOrder": []
+    "allOf": [
+        {
+            "$ref": "http://bigcontent.io/cms/schema/v1/core#/definitions/content"
+        }
+    ],
+
+    "type": "object",
+    "properties": {
+        "localise": {
+            "title": "title",
+            "description": "description",
+            "allOf": [
+                {
+                    "$ref": "http://bigcontent.io/cms/schema/v1/localization#/definitions/localized-string"
+                }
+            ],
+            "ui:extension": {
+                "name": "<your name of extension here>"
+            }
+        }
+    },
+    "propertyOrder": []
 }
 ```
